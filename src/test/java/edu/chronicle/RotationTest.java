@@ -21,7 +21,7 @@ class RotationTest {
         Journal journal = new Journal(file, clock, 10);
         journal.add("new");
         assertEquals("previous\n", Files.readString(directory.resolve("journal.txt.1"), StandardCharsets.UTF_8));
-        assertEquals(List.of("[2026-01-02T03:04:05Z] new"), journal.list());
+        assertEquals(List.of("[2026-01-02T03:04:05Z] new"), journal.list(0));
     }
 
     @Test void oneArchiveRetentionReplacesOldArchiveOnNextRotation() throws Exception {
@@ -31,7 +31,7 @@ class RotationTest {
         journal.add("second");
         journal.add("third");
         assertTrue(Files.readString(directory.resolve("journal.txt.1")).contains("second"));
-        assertEquals(List.of("[2026-01-02T03:04:05Z] third"), journal.list());
+        assertEquals(List.of("[2026-01-02T03:04:05Z] third"), journal.list(0));
     }
 
     @Test void doesNotRotateAtExactByteThreshold() throws Exception {

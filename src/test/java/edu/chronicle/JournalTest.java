@@ -29,11 +29,11 @@ class JournalTest {
     @Test void listIncludesFirstLineAndKeepsOrder() throws Exception {
         Path file = directory.resolve("journal.txt");
         Files.write(file, List.of("first", "second"), StandardCharsets.UTF_8);
-        assertEquals(List.of("first", "second"), new Journal(file, clock).list());
+        assertEquals(List.of("first", "second"), new Journal(file, clock).list(0));
     }
 
     @Test void absentJournalIsEmpty() throws Exception {
-        assertTrue(new Journal(directory.resolve("missing.txt"), clock).list().isEmpty());
+        assertTrue(new Journal(directory.resolve("missing.txt"), clock).list(0).isEmpty());
     }
 
     @Test void rejectsBlankAndMultilineEntriesWithoutChangingFile() throws Exception {

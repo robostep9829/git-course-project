@@ -54,18 +54,21 @@ public final class Journal {
         }
     }
 
-    public List<String> list() throws IOException {
+    public List<String> list(int limit) throws IOException {
         if (!Files.exists(file)) {
             return Collections.emptyList();
         }
         List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+        if (limit != 0){
+            return Collections.unmodifiableList(lines.subList(Math.max(lines.size() - limit, 0), lines.size()));
+        }
         return Collections.unmodifiableList(lines);
     }
 
     public List<String> search(LocalDate date) throws IOException {
         Objects.requireNonNull(date);
         List<String> matches = new ArrayList<>();
-        for (String line : list()) {
+        for (String line : list(0)) {
             int end = line.indexOf("] ");
             if (!line.startsWith("[") || end < 2) {
                 throw new IOException("Malformed journal entry.");

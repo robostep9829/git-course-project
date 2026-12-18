@@ -23,7 +23,7 @@ class SearchTest {
         Journal journal = new Journal(file, Clock.systemUTC());
         assertEquals(lines.subList(1, 3), journal.search(LocalDate.of(2026, 1, 2)));
         assertArrayEquals(before, Files.readAllBytes(file));
-        assertEquals(lines, journal.list());
+        assertEquals(lines, journal.list(0));
     }
 
     @Test void missingJournalAndNoMatchesAreEmpty() throws Exception {
